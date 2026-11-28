@@ -1,17 +1,43 @@
 const App = () => {
   return (
     <div className="h-screen flex items-center justify-center">
-      <div className="bg-white rounded-xl p-6 w-96">
-        <form className="flex flex-col gap-2 ">
-          <input className = 'w-full border-2 border-black px-3 py-1 text-xlrounded ' type="text" placeholder="Enter Name here" />
-          <input className = 'w-full border-2 border-black px-3 py-1 text-xlrounded ' type="text" placeholder="Enter Your Email" />
-          <input className = 'w-full border-2 border-black px-3 py-1 text-xlrounded ' type="text" placeholder="Enter Password" />
-          <input className = 'w-full border-2 border-black px-3 py-1 text-xlrounded ' type="text" placeholder="Confirm Password"/>
-          <button className="text-xl px-4 py-2 rounded-xl bg-emerald-600 font-semibold mt-5 w-full text-white">Submit</button>
-        </form>
+      <div className="bg-white rounded-lg p-6 w-96">
+        <div className="bg-white p-6 rounded-lg shadow-md w-full max-w-sm">
+          <h2 className="text-2xl font-bold mb-4 text-gray-800 text-center">
+            Create an Account
+          </h2>
+          <form className="flex flex-col gap-4 ">
+            <input
+              className="w-full border border-gray-300 px-4 py-2 text-sm rounded-md focus:ring-2 focus:ring-indigo-600 "
+              type="text"
+              placeholder="Enter Name here"
+            />
+            <input
+              className="w-full border border-gray-300 px-4 py-2 text-sm rounded-md focus:ring-2 focus:ring-indigo-600 "
+              type="text"
+              placeholder="Enter Your Email"
+            />
+            <input
+              className="w-full border border-gray-300 px-4 py-2 text-sm rounded-md focus:ring-2 focus:ring-indigo-600 "
+              type="text"
+              placeholder="Enter Password"
+            />
+            <input
+              className="w-full border border-gray-300 px-4 py-2 text-sm rounded-md focus:ring-2 focus:ring-indigo-600 "
+              type="text"
+              placeholder="Confirm Password"
+            />
+            <button className="text-sm px-4 py-2  bg-indigo-600 text-white  font-medium rounded-md hover:bg-indigo-800">
+              Submit
+            </button>
+          </form>
+        </div>
+        <p className="text-xs text-gray-600 mt-4 text-center">
+          By registering, you agree to our <span className="text-indigo-600">Terms & Conditions</span> and <span className="text-indigo-600">Privacy Policy</span>.
+        </p>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default App
+export default App;

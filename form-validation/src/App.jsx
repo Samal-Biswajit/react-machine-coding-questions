@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { toast , ToastContainer} from 'react-toastify';
 
 const App = () => {
 
@@ -6,14 +7,42 @@ const App = () => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
+  const [error, setError] = useState('')
   const submitHandler = (e)=>{
     e.preventDefault()
+    if(password.length < 8){
+      setError('password must be 8 characters long')
+      return
+    }
+    if(password != confirmPassword){
+      setError('Password and ConfirmPassword must be same')
+      return
+    }
+    if(!/[!@#%^&*()<>,."]/.test(password)){
+      setError('Password must contain any special character')
+      return
+    }
+    if(!/[A-Z]/.test(password)){
+      setError('Password must contain any capital letter')
+      return
+    }
+    setError('')
     console.log('FAHHHH')
     console.log(fullName,password,email,confirmPassword)
     setConfirmPassword('')
     setEmail('')
     setFullName('')
     setPassword('')
+    toast.success('Login Successful ✅', {
+      position: "top-right",
+      autoClose: 3000,
+      hideProgressBar: false,
+      closeOnClick: false,
+      pauseOnHover: true,
+      draggable: true,
+      progress: undefined,
+      theme: "dark"
+    });
   }
   return (
     <div className="h-screen flex items-center justify-center">
@@ -28,6 +57,7 @@ const App = () => {
             <input
               className="w-full border border-gray-300 px-4 py-2 text-sm rounded-md focus:ring-2 focus:ring-indigo-600 "
               type="text"
+              required
               placeholder="Enter Name here"
               value = {fullName}
               onChange={(e)=>{
@@ -37,6 +67,7 @@ const App = () => {
             <input
               className="w-full border border-gray-300 px-4 py-2 text-sm rounded-md focus:ring-2 focus:ring-indigo-600 "
               type="email"
+              required
               placeholder="Enter Your Email"
               value={email}
               onChange={(e) => {
@@ -46,6 +77,7 @@ const App = () => {
             <input
               className="w-full border border-gray-300 px-4 py-2 text-sm rounded-md focus:ring-2 focus:ring-indigo-600 "
               type="password"
+              required
               placeholder="Enter Password"
               value={password}
               onChange={(e) => {
@@ -55,13 +87,21 @@ const App = () => {
             <input
               className="w-full border border-gray-300 px-4 py-2 text-sm rounded-md focus:ring-2 focus:ring-indigo-600 "
               type="password"
+              required
               placeholder="Confirm Password"
               value={confirmPassword}
               onChange={(e) => {
                 setConfirmPassword(e.target.value)
               }}
             />
-            <button className="text-sm px-4 py-2  bg-indigo-600 text-white  font-medium rounded-md hover:bg-indigo-800">
+            {
+              error&&(
+                <p className="text-red-600 text-sm font-medium text-center">
+                  {error}
+                </p>
+              )
+            }
+            <button className="text-sm px-4 py-2  bg-indigo-600 text-white  font-medium rounded-md hover:bg-indigo-700 focus:ring-2 focus:ring-indigo-500 w-full mt-3">
               Submit
             </button>
           </form>
@@ -70,6 +110,19 @@ const App = () => {
           By registering, you agree to our <span className="text-indigo-600">Terms & Conditions</span> and <span className="text-indigo-600">Privacy Policy</span>.
         </p>
       </div>
+      <ToastContainer
+        position="top-right"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick={false}
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="dark"
+        transition={Bounce}
+      />
     </div>
   );
 };

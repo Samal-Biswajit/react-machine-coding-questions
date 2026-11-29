@@ -3,41 +3,61 @@ import { toast , ToastContainer} from 'react-toastify';
 import User from "./components/User";
 
 const App = () => {
+  const [formData, setFormData] = useState({
+    fullName: '',
+    email: '',
+    password: '',
+    confirmPassword:''
+  })
 
-  const [fullName, setFullName] = useState('')
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [confirmPassword, setConfirmPassword] = useState('')
+
   const [error, setError] = useState('')
   const [users, setUsers] = useState([])
+
+  function handleChanges(e){
+    const {name,value} = e.target
+    setFormData((prevData)=>({
+      ...prevData,
+      [name]:value
+    }))
+  }
   const submitHandler = (e)=>{
     e.preventDefault()
-    if(password.length < 8){
+    if(formData.password.length < 8){
       setError('password must be 8 characters long')
       return
     }
-    if(password != confirmPassword){
+    if(formData.password !== formData.confirmPassword){
       setError('Password and ConfirmPassword must be same')
       return
     }
-    if(!/[!@#%^&*()<>,."]/.test(password)){
+    if(!/[!@#%^&*()<>,."]/.test(formData.password)){
       setError('Password must contain any special character')
       return
     }
-    if(!/[A-Z]/.test(password)){
+    if(!/[A-Z]/.test(formData.password)){
       setError('Password must contain any capital letter')
       return
     }
 
-    setUsers([...users,{fullName,email,password}])
-
-
+    setUsers((prevUsers)=>[
+      ...prevUsers,
+      {
+        fullName: formData.fullName,
+        email: formData.email,
+        password: formData.password,
+      }
+    ])
 
     setError('')
-    setConfirmPassword('')
-    setEmail('')
-    setFullName('')
-    setPassword('')
+
+    setFormData({
+      fullName: '',
+      email: '',
+      password: '',
+      confirmPassword: ''
+    })
+
     toast.success('Login Successful ✅', {
       position: "top-right",
       autoClose: 3000,
@@ -64,41 +84,37 @@ const App = () => {
                 className="w-full border border-gray-300 px-4 py-2 text-sm rounded-md focus:ring-2 focus:ring-indigo-600 "
                 type="text"
                 required
+                name="fullName"
                 placeholder="Enter Name here"
-                value={fullName}
-                onChange={(e) => {
-                  setFullName(e.target.value)
-                }}
+                value={formData.fullName}
+                onChange={handleChanges}
               />
               <input
                 className="w-full border border-gray-300 px-4 py-2 text-sm rounded-md focus:ring-2 focus:ring-indigo-600 "
                 type="email"
                 required
+                name="email"
                 placeholder="Enter Your Email"
-                value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value)
-                }}
+                value={formData.email}
+                onChange={handleChanges}
               />
               <input
                 className="w-full border border-gray-300 px-4 py-2 text-sm rounded-md focus:ring-2 focus:ring-indigo-600 "
                 type="password"
                 required
+                name="password"
                 placeholder="Enter Password"
-                value={password}
-                onChange={(e) => {
-                  setPassword(e.target.value)
-                }}
+                value={formData.password}
+                onChange={handleChanges}
               />
               <input
                 className="w-full border border-gray-300 px-4 py-2 text-sm rounded-md focus:ring-2 focus:ring-indigo-600 "
                 type="password"
                 required
+                name="confirmPassword"
                 placeholder="Confirm Password"
-                value={confirmPassword}
-                onChange={(e) => {
-                  setConfirmPassword(e.target.value)
-                }}
+                value={formData.confirmPassword}
+                onChange={handleChanges}
               />
               {
                 error && (
@@ -120,7 +136,7 @@ const App = () => {
       </div>
       <div>
         { users.map((elem,idx)=>{
-          return <User id={idx} elem={elem} />
+          return <User key={idx} elem={elem} />
         })}
       </div>
    </>
